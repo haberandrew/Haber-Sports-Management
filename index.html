@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haber Sports Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#be0000',
+                        secondary: '#333333',
+                        brandblue: '#6794ab',
+                        backgroundlight: '#f9f9f9',
+                    },
+
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    }
+                },
+
+            },
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #be0000;
+            --secondary: #333333;
+            --brandblue: #6794AB;
+            --background-light: #f9f9f9;
+        }
+        body {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .top{
+            background-color: transparent;
+            margin-right: 10px;
+        }
+
+        .top.scrolled{
+            background-color: var(--brandblue);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .side {
+            background-color: rgba(255, 255, 255);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0) !important;
+        }
+        #mobile-menu-btn {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        #mobile-menu-btn.open {
+            color: #110000;
+            transform: rotate(90deg);
+
+        }
+
+        .herobtn {
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .herobtn:hover{
+            transform: scale(1.05)
+        }
+
+        .carousel-wrapper {
+            margin: 0 auto;
+            padding: 20px 0;
+            max-width: 100%;
+            overflow: hidden;
+            display: flex;
+            white-space: nowrap; 
+        }
+
+        .carousel-group {
+            display: flex;
+            gap: 24px; 
+            padding-right: 24px;
+            will-change: transform;
+            animation: scrolling 40s linear infinite; 
+            flex-shrink: 0; 
+        }
+
+        @keyframes scrolling {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+       
+        @layer utilities {
+            .text-outline {
+                -webkit-text-stroke: #be0000 2px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="top text-primary p-4 flex items-center justify-between fixed w-full z-10 transition-colors duration-300">
+        <a href="#home" class="hover:text-secondary transition-colors duration-300" style="z-index: 9999;">
+            <div class="flex items-center">
+                <img src="images/logo.png" alt="Haber Sports Management Logo" class="rounded-full w-12 h-12 inline-block mr-2">
+            </div>
+        </a>
+        <div class="flex space-x-10 text-lg hidden md:flex text-white">
+            <a href="#home" class="hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <i class="fas fa-home"></i>
+                <div class="font-bold text-1xl">Home</div>
+            </a>
+            <a href="#about" class="hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <i class="fas fa-info-circle"></i>
+                <div class="font-bold text-1xl">About Us</div>
+            </a>
+            <a href="#teams" class="hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <i class="fas fa-users"></i>
+                <div class="font-bold text-1xl">Teams</div>
+            </a>
+            <a href="#players" class="hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <i class="fas fa-user-friends"></i>
+                <div class="font-bold text-1xl">Players</div>
+            </a>
+            <a href="#contact" class="hover:text-secondary transition-colors duration-300 flex items-center gap-2 bg-white text-primary rounded-md px-3 py-1">
+                <i class="fas fa-envelope"></i>
+                <div class="font-bold text-1xl">Contact</div>
+            </a>
+        </div>
+
+        <button class="md:hidden text-primary focus:outline-none" id='mobile-menu-btn' style='z-index: 9999;'>
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+
+        <div id="mobile-menu" class="fixed inset-0 z-40 md:hidden transform -translate-x-full transition-transform duration-300">
+            <div class="absolute inset-0 bg-white w-64" id="menu-backdrop"></div>
+            <div class="absolute left-0 top-0 h-full w-64 bg-background-light dark:bg-background-dark shadow-xl">
+            
+                <div class="flex flex-col p-6 pt-24 space-y-6">
+                    <div class="w-32 h-1 bg-primary mx-auto"></div>
+                    <a class="text-lg font-semibold text-secondary/80 hover:text-primary transition-colors" href="#home"><i class="fas fa-home mr-2"></i>Home</a>
+                    <a class="text-lg font-semibold text-secondary/80 hover:text-primary transition-colors" href="#about"><i class="fas fa-info-circle mr-2"></i>About Us</a>
+                    <a class="text-lg font-semibold text-secondary/80 hover:text-primary transition-colors" href="#teams"><i class="fas fa-users mr-2"></i>Teams</a>
+                    <a class="text-lg font-semibold text-secondary/80 hover:text-primary transition-colors" href="#players"><i class="fas fa-user-friends mr-2"></i>Players</a>
+                    <a class="text-lg font-semibold text-secondary/80 hover:text-primary transition-colors" href="#contact"><i class="fas fa-envelope mr-2"></i>Contact</a>
+                </div>
+            </div>
+        </div>
+        
+    </nav>
+
+    <main>
+        <section id="home" class="relative" style="background-image: url('images/hero.png'); background-size: cover; background-position: center; background-attachment: fixed; width: 100vw; height: 100vh; overflow: hidden;" loading="lazy">
+            
+            <div class="flex items-center justify-start h-full px-10 text-left bg-black/20">
+            <h1 class="md:text-8xl text-6xl font-bold text-white herotext" style="margin-bottom: 3rem;">Haber Sports <br><span class="md:text-8xl text-6xl text-outline text-transparent">Management<span></span></h1>
+            </div>
+            <div class="absolute inset-0 flex flex-col items-center justify-end p-10">
+                <p class="text-left md:text-xl text-lg text-white font-semibold mb-6 md:mb-0 md:absolute md:bottom-5 md:left-10">Your premier destination for all things sports management. <br>Building champions, managing excellence.</p>
+                <div class="flex flex-row gap-4 justify-center md:justify-end md:absolute md:bottom-5 md:right-10 w-full md:w-auto">
+                    <a href="#about" class=" herobtn bg-white text-black font-bold px-4 py-2 rounded-md md:text-lg text-base hover:bg-white/80 hover:text-black/80 hover:shadow transition-colors text-center flex-1 md:flex-none">
+                        Learn More
+                    </a>
+                    <a href="#players" class="herobtn bg-transparent font-bold px-4 py-2 rounded-md md:text-lg text-base hover:shadow hover:text-white/80 transition-colors text-center flex-1 md:flex-none" style="border: 2px solid white; color: white;">
+                        Players Signed
+                    </a>
+                </div>
+            </div>
+             
+        </section>
+
+        <section id="about" class="py-20 px-6 md:px-20 bg-backgroundlight">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-secondary mb-4">About Us</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-12 mb-20">
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold text-primary mb-4">Our Story</h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Haber Sports Management is a basketball representation and management agency based in Lebanon, dedicated to representing both Lebanese talent and international professional players. Our mission is to create opportunities for athletes by connecting them with professional clubs across Middle East and beyond. With a deep understanding of the regional basketball market, we specialize in player representation, contract negotiations, and career development, ensuring our athletes are placed in the right environments to succeed on and off the court.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            At Haber Sports Management, we work closely with clubs throughout Lebanon and the Middle East to facilitate professional signings while supporting players throughout every stage of their careers. From emerging Lebanese prospects to experienced international imports, we provide the guidance, network, and professionalism required to build long-term success. Our philosophy is simple: build strong relationships, create real opportunities, and elevate the careers of the players we represent.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="images/story.png" alt="Our Story" class="rounded-lg shadow-xl w-full h-64 object-cover">
+                    </div>
+                </div>
+
+                <div class="mb-20">
+                    <h3 class="text-2xl font-bold text-center text-primary mb-10">What We Do</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-brandblue">
+                            <i class="fas fa-chart-line text-3xl text-brandblue mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2">Career Strategy</h4>
+                            <p class="text-sm text-gray-600">Long-term planning to ensure athletes reach their peak potential and secure their future.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-brandblue">
+                            <i class="fas fa-file-contract text-3xl text-brandblue mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2">Contract Negotiation</h4>
+                            <p class="text-sm text-gray-600">Expert representation to secure the best possible terms with clubs and sponsors.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-brandblue">
+                            <i class="fas fa-bullhorn text-3xl text-brandblue mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2">Personal Branding</h4>
+                            <p class="text-sm text-gray-600">Building a digital and public presence that resonates with fans and global brands.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-secondary text-white rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                    <div class="md:w-1/3">
+                        <img src="images/founder.jpg" alt="Karl Haber" class="w-full h-full object-cover min-h-[300px]">
+                    </div>
+                    <div class="md:w-2/3 p-10 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold mb-2">Karl Haber</h3>
+                        <p class="text-brandblue font-semibold mb-4 text-lg">Founder & Lead Agent</p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Karl El Habre is the founder and lead agent of Haber Sports Management, a basketball representation agency based in Lebanon. With a strong understanding of the regional basketball landscape and an extensive network of clubs across Middle East, he focuses on creating professional opportunities for both Lebanese and international players.
+
+Driven by a passion for the game and a commitment to professionalism, Karl established Haber Sports Management with the goal of bridging the gap between talented athletes and professional clubs. Through strategic representation, contract negotiation, and career management, he works closely with players to help them secure opportunities and build long-term successful careers.
+
+Under his leadership, Haber Sports Management is dedicated to providing athletes with the guidance, exposure, and support needed to compete at the highest levels while maintaining strong relationships with clubs throughout Lebanon and the Middle East.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="teams" class="py-20 px-6 md:px-20 bg-backgroundlight">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-secondary mb-4">Teams</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto" style="margin-bottom: 2rem;"></div>
+                    <h3 class="text-2xl font-bold text-center text-primary mb-10">Teams We Work with</h3>
+                </div>
+
+                
+
+                <div class="mb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center" id="teams-grid">
+                    <div id="error-msg-teams" class="text-center text-primary text-lg font-semibold hidden">
+                        Failed to load teams. Please try again later. 
+                        <button class="mt-4 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/80 transition-colors" onclick="loadTeams()"><i class="fa fa-refresh"></i>Retry</button>
+                     </div>
+                </div>
+            </div>
+        </section>
+        <section id="players" class="py-20 px-6 md:px-20 bg-backgroundlight">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-secondary mb-4">Players</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto" style="margin-bottom: 2rem;"></div>
+                    <h3 class="text-2xl font-bold text-center text-primary mb-10">Players Signed</h3>
+                </div>
+
+                <div id="error-msg-players" class="text-center text-primary text-lg font-semibold hidden">
+                    Failed to load players. Please try again later. 
+                    <button class="mt-4 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/80 transition-colors" onclick="loadPlayers()"><i class="fa fa-refresh"></i>Retry</button>
+                </div>
+
+                <div class="carousel-wrapper" id="players-carousel">
+                    <div id="players-carousel-inner" class="carousel-group">
+                        </div>
+                    <div id="players-carousel-inner-2" class="carousel-group" aria-hidden="true">
+                        </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="py-20 px-6 md:px-20 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-secondary mb-4">Contact Us</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto"></div>
+                    <p class="mt-6 text-gray-600 max-w-2xl mx-auto">Ready to take your athletic career to the next level? Reach out to the Haber Sports Management team today.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-secondary mb-6">Get In Touch</h3>
+                            <p class="text-gray-600 mb-8">Whether you are a professional athlete seeking management or a club looking for talent, we are here to discuss how we can work together.</p>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brandblue/10 p-3 rounded-lg">
+                                <i class="fas fa-map-marker-alt text-brandblue text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-secondary">Location</h4>
+                                <p class="text-gray-600">Beirut, Lebanon</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brandblue/10 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-brandblue text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-secondary">Email</h4>
+                                <p class="text-gray-600">habersportsm@hotmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <a href="https://wa.me/96171015080" class="inline-flex items-center gap-3 bg-brandblue text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transition-transform hover:-translate-y-1">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                                Message on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-backgroundlight p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <form id="contact-form" action="#" method="POST" class="space-y-4" name="contact" data-netlify="true">
+                            <input type="hidden" name="form-name" value="contact" />
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="John Doe" name="name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                                    <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="john@example.com" name="email">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Subject</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none bg-white" name="subject">
+                                    <option>Player Representation</option>
+                                    <option>Sponsorship Inquiry</option>
+                                    <option>General Question</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
+                                <textarea name="message" required rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-secondary transition-colors shadow-md">
+                                Send Message
+                            </button>
+                            <div id="form-success" class="hidden text-center text-green-600 font-bold mt-4">
+                                Message sent successfully! We'll get back to you soon.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-secondary text-white pt-16 pb-8 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <img src="images/logo.png" alt="Logo" class="w-12 h-12 rounded-full border-2 border-brandblue">
+                        <span class="text-xl font-bold tracking-tight">Haber Sports<br><span class="text-brandblue">Management</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Elevating Lebanese talent to the global stage through expert representation, career strategy, and dedicated management.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/habersportsm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/96171015080" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#25D366] transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b border-brandblue/30 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#home" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#teams" class="hover:text-primary transition-colors">Partner Teams</a></li>
+                        <li><a href="#players" class="hover:text-primary transition-colors">Signed Players</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b border-brandblue/30 pb-2 inline-block">Our Services</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i> Athlete Representation</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i> Talent Scouting</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i> Marketing & Branding</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i> Contract Advisory</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b border-brandblue/30 pb-2 inline-block">Get In Touch</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-brandblue mt-1"></i>
+                            <span>Beirut, Lebanon</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-envelope text-brandblue mt-1"></i>
+                            <span>habersportsm@hotmail.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fab fa-whatsapp text-brandblue mt-1"></i>
+                            <span>+961 71 015 080</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Haber Sports Management. All rights reserved.</p>
+                <p>Designed & Developed by <a href="https://andrewhaber.netlify.app/" target="_blank" class="text-brandblue hover:underline">Andrew Haber</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
